@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import AppShell from "@/components/AppShell";
 import LinkGrid from "@/components/LinkGrid";
+import PageTitle from "@/components/PageTitle";
 import { folders, links } from "@/lib/data";
 
 export function generateStaticParams() {
@@ -22,12 +23,15 @@ export default async function FolderPage({
 }: PageProps<"/folder/[folderId]">) {
   const { folderId } = await params;
 
-  if (!folders.some((folder) => folder.id === folderId)) {
+  const folder = folders.find((folder) => folder.id === folderId);
+
+  if (!folder) {
     notFound();
   }
 
   return (
     <AppShell selectedFolderId={folderId}>
+      <PageTitle>{folder.name}</PageTitle>
       <LinkGrid links={links.filter((link) => link.folderId === folderId)} />
     </AppShell>
   );

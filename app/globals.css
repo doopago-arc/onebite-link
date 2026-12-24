@@ -1,26 +1,76 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+
+  --bg: #ffffff;
+  --bg-card: #fbfbfd;
+  --bg-subtle: #f5f5f7;
+  --bg-nav: rgba(255, 255, 255, 0.72);
+  --text: #1d1d1f;
+  --text-sub: #86868b;
+  /* 가이드의 #AEAEB2는 명암비 3:1에 못 미쳐 어둡게 조정 */
+  --placeholder: #8e8e93;
+  --border: #d2d2d7;
+  --divider: #e8e8ed;
+  --accent: #0071e3;
+  --accent-hover: #0077ed;
+  --accent-ring: rgba(0, 113, 227, 0.2);
+  --on-accent: #ffffff;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-sans: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+    "Malgun Gothic", sans-serif;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 17px;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+
+.button-primary,
+.nav-item,
+.card,
+.field {
+  transition:
+    color 0.3s ease,
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.button-primary:hover {
+  background: var(--accent-hover);
+}
+
+.nav-item:hover {
+  background: var(--bg-subtle);
+}
+
+.card:hover {
+  background: var(--bg-subtle);
+}
+
+.field::placeholder {
+  color: var(--placeholder);
+}
+
+.field:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-ring);
+}
+
+/* 카드 호버 배경과 뱃지 색이 같아 묻히지 않도록 */
+.card:hover .card-badge {
+  background: var(--bg);
+}
+
+/* 아직 폴더를 고르지 않은 셀렉트는 플레이스홀더 색으로 */
+select.field:invalid {
+  color: var(--placeholder);
 }

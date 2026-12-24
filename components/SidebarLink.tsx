@@ -11,8 +11,8 @@ export default function SidebarLink({ href, active, children }: Props) {
     <Link
       href={href}
       aria-current={active ? "page" : undefined}
-      className={`block rounded-lg px-3 py-2 text-sm whitespace-nowrap transition-colors ${
-        active ? "bg-foreground/10 font-semibold" : "hover:bg-foreground/5"
+      className={`block rounded-[10px] px-3 py-2 text-[14px] whitespace-nowrap ${
+        active ? "bg-[var(--divider)] font-semibold" : "nav-item"
       }`}
     >
       {children}

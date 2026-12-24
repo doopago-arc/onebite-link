@@ -8,23 +8,17 @@ export default function LinkCard({ link }: { link: Link }) {
       href={link.url}
       target="_blank"
       rel="noopener noreferrer"
-      className="flex h-full flex-col overflow-hidden rounded-xl border border-foreground/10 transition hover:-translate-y-0.5 hover:shadow-md"
+      className="card flex h-full flex-col items-start gap-3 rounded-xl bg-[var(--bg-card)] p-6 shadow-[0_1px_3px_rgba(0,0,0,0.04)]"
     >
-      <div
-        aria-hidden
-        className="flex h-32 items-center justify-center bg-foreground/5 text-4xl font-bold text-foreground/30 uppercase"
-      >
-        {domain[0]}
-      </div>
-      <div className="flex flex-1 flex-col gap-1 p-4">
-        <h2 className="truncate font-semibold">{link.title}</h2>
-        <p className="line-clamp-2 text-sm text-foreground/60">
-          {link.description}
-        </p>
-        <span className="mt-auto truncate pt-2 text-xs text-foreground/40">
-          {domain}
-        </span>
-      </div>
+      <h2 className="text-[24px] leading-[1.2] font-semibold tracking-[-0.3px]">
+        {link.title}
+      </h2>
+      <p className="line-clamp-2 text-[14px] leading-[1.4] text-[var(--text-sub)]">
+        {link.description}
+      </p>
+      <span className="mt-auto max-w-full truncate card-badge rounded-full bg-[var(--bg-subtle)] px-3 py-1 text-[13px]">
+        {domain}
+      </span>
     </a>
   );
 }

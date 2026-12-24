@@ -10,9 +10,8 @@ export default function NewLinkForm({ folders }: { folders: Folder[] }) {
     <form
       // 저장 기능은 아직 없으므로 새로고침만 막음
       onSubmit={(event) => event.preventDefault()}
-      className="mx-auto flex w-full max-w-md flex-col gap-4"
+      className="flex flex-col gap-5"
     >
-      <h1 className="text-lg font-bold">새 링크</h1>
       <UrlInput />
       <FolderSelect folders={folders} />
       <SaveButton />
