@@ -210,3 +210,15 @@ export async function signIn(formData: FormData) {
 
   redirect("/", "replace");
 }
+
+export async function signOut() {
+  const supabase = createClient(await cookies());
+  // 다른 기기의 로그인은 유지하고 현재 세션만 종료
+  const { error } = await supabase.auth.signOut({ scope: "local" });
+
+  if (error) {
+    throw new Error(`로그아웃하지 못했습니다: ${error.message}`);
+  }
+
+  redirect("/login", "replace");
+}
