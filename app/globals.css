@@ -33,6 +33,7 @@ body {
 }
 
 .button-primary,
+.button-secondary,
 .nav-item,
 .card,
 .field {
@@ -45,6 +46,15 @@ body {
 
 .button-primary:hover {
   background: var(--accent-hover);
+}
+
+.button-secondary:hover {
+  text-decoration: underline;
+}
+
+.button-primary:disabled {
+  cursor: not-allowed;
+  opacity: 0.3;
 }
 
 .nav-item:hover {

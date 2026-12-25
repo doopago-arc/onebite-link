@@ -1,28 +1,28 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import AppShell from "@/components/AppShell";
 import LinkGrid from "@/components/LinkGrid";
 import PageTitle from "@/components/PageTitle";
-import { folders, links } from "@/lib/data";
-
-export function generateStaticParams() {
-  return folders.map((folder) => ({ folderId: folder.id }));
-}
+import { links } from "@/lib/data";
+import { getFolders } from "@/lib/folders";
 
 export async function generateMetadata({
   params,
 }: PageProps<"/folder/[folderId]">): Promise<Metadata> {
   const { folderId } = await params;
+  const folders = await getFolders();
   const folder = folders.find((folder) => folder.id === folderId);
 
   return { title: folder ? `${folder.name} | 한입 링크` : "한입 링크" };
 }
 
-export default async function FolderPage({
+async function FolderContent({
   params,
 }: PageProps<"/folder/[folderId]">) {
   const { folderId } = await params;
 
+  const folders = await getFolders();
   const folder = folders.find((folder) => folder.id === folderId);
 
   if (!folder) {
@@ -34,5 +34,13 @@ export default async function FolderPage({
       <PageTitle>{folder.name}</PageTitle>
       <LinkGrid links={links.filter((link) => link.folderId === folderId)} />
     </AppShell>
+  );
+}
+
+export default function FolderPage(props: PageProps<"/folder/[folderId]">) {
+  return (
+    <Suspense fallback={<AppShell />}>
+      <FolderContent {...props} />
+    </Suspense>
   );
 }

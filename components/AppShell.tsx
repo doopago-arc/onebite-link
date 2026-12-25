@@ -1,4 +1,3 @@
-import { folders } from "@/lib/data";
 import Header from "./Header";
 import Sidebar from "./Sidebar";
 
@@ -13,7 +12,7 @@ export default function AppShell({ selectedFolderId, children }: Props) {
     <>
       <Header />
       <div className="flex flex-1 flex-col md:flex-row">
-        <Sidebar folders={folders} selectedFolderId={selectedFolderId} />
+        <Sidebar selectedFolderId={selectedFolderId} />
         <main className="min-w-0 flex-1 px-6 pt-14 pb-14">
           <div className="mx-auto flex max-w-[680px] flex-col gap-12">
             {children}

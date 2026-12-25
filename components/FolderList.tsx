@@ -1,12 +1,13 @@
-import type { Folder } from "@/lib/data";
+import { getFolders } from "@/lib/folders";
 import SidebarLink from "./SidebarLink";
 
 type Props = {
-  folders: Folder[];
   selectedFolderId?: string | null;
 };
 
-export default function FolderList({ folders, selectedFolderId }: Props) {
+export default async function FolderList({ selectedFolderId }: Props) {
+  const folders = await getFolders();
+
   return (
     <ul className="flex gap-1 md:flex-col">
       {folders.map((folder) => (
