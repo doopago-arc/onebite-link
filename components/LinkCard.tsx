@@ -12,7 +12,9 @@ export default function LinkCard({ link }: { link: Link }) {
       className="card flex h-full flex-col items-start gap-3 rounded-xl bg-[var(--bg-card)] p-6 shadow-[0_1px_3px_rgba(0,0,0,0.04)]"
     >
       {link.thumbnail && <LinkThumbnail src={link.thumbnail} />}
-      <h2 className="max-w-full line-clamp-2 wrap-anywhere text-[24px] leading-[1.2] font-semibold tracking-[-0.3px]">
+      <h2
+        className={`${link.thumbnail ? "" : "pr-6"} max-w-full line-clamp-2 wrap-anywhere text-[24px] leading-[1.2] font-semibold tracking-[-0.3px]`}
+      >
         {link.title}
       </h2>
       <p className="line-clamp-2 text-[14px] leading-[1.4] text-[var(--text-sub)]">

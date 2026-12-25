@@ -89,3 +89,14 @@ export async function createLink(_: string | null, formData: FormData) {
   refresh();
   redirect(`/folder/${folderId}`);
 }
+
+export async function deleteLink(linkId: string) {
+  const index = linkStore.findIndex((link) => link.id === linkId);
+
+  if (index !== -1) {
+    linkStore.splice(index, 1);
+  }
+
+  // 이미 삭제된 링크라도 화면에서 지워지도록 항상 갱신
+  refresh();
+}

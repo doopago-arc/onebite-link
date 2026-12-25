@@ -38,6 +38,7 @@ body {
 .button-secondary,
 .button-danger,
 .folder-action,
+.link-action,
 .nav-item,
 .card,
 .field {
@@ -75,12 +76,15 @@ body {
   background: var(--bg-subtle);
 }
 
-.folder-action {
+.folder-action,
+.link-action {
   opacity: 0;
 }
 
 .folder-item:hover .folder-action,
-.folder-action:focus-visible {
+.folder-action:focus-visible,
+.link-item:hover .link-action,
+.link-action:focus-visible {
   opacity: 1;
 }
 
@@ -94,7 +98,8 @@ body {
 
 /* 마우스가 없는 기기에서는 항상 보여줌 */
 @media (hover: none) {
-  .folder-action {
+  .folder-action,
+  .link-action {
     opacity: 1;
   }
 }
@@ -108,7 +113,7 @@ body {
   background: var(--bg-subtle);
 }
 
-.card:hover {
+.link-item:hover .card {
   background: var(--bg-subtle);
 }
 
@@ -123,7 +128,7 @@ body {
 }
 
 /* 카드 호버 배경과 뱃지 색이 같아 묻히지 않도록 */
-.card:hover .card-badge {
+.link-item:hover .card-badge {
   background: var(--bg);
 }
 
