@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Suspense } from "react";
 import FolderList from "./FolderList";
 import LogoutButton from "./LogoutButton";
@@ -23,7 +24,15 @@ export default function Sidebar({ selectedFolderId }: Props) {
             <FolderList selectedFolderId={selectedFolderId} />
           </Suspense>
         </nav>
-        <LogoutButton />
+        <div className="flex shrink-0 flex-col">
+          <LogoutButton />
+          <Link
+            href="/privacy"
+            className="text-link px-3 py-1 text-[12px] whitespace-nowrap text-[var(--text-sub)]"
+          >
+            개인정보 처리방침
+          </Link>
+        </div>
       </div>
     </aside>
   );

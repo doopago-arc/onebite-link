@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import AuthLayout from "@/components/AuthLayout";
 import AuthSwitchLink from "@/components/AuthSwitchLink";
 import SignupForm from "@/components/SignupForm";
@@ -16,6 +17,12 @@ export default function SignupPage() {
         <AuthSwitchLink message="이미 계정이 있으신가요?" href="/login">
           로그인
         </AuthSwitchLink>
+        <Link
+          href="/privacy"
+          className="text-link self-center text-[14px] text-[var(--text-sub)]"
+        >
+          개인정보 처리방침
+        </Link>
       </div>
     </AuthLayout>
   );
