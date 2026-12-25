@@ -1,4 +1,5 @@
 import { getFolders } from "@/lib/folders";
+import DeleteFolderButton from "./DeleteFolderButton";
 import SidebarLink from "./SidebarLink";
 
 type Props = {
@@ -11,13 +12,17 @@ export default async function FolderList({ selectedFolderId }: Props) {
   return (
     <ul className="flex gap-1 md:flex-col">
       {folders.map((folder) => (
-        <li key={folder.id}>
+        <li key={folder.id} className="folder-item relative">
           <SidebarLink
             href={`/folder/${folder.id}`}
             active={selectedFolderId === folder.id}
           >
             {folder.name}
           </SidebarLink>
+          <DeleteFolderButton
+            folder={folder}
+            selected={selectedFolderId === folder.id}
+          />
         </li>
       ))}
     </ul>

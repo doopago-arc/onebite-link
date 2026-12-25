@@ -4,8 +4,8 @@ import { Suspense } from "react";
 import AppShell from "@/components/AppShell";
 import LinkGrid from "@/components/LinkGrid";
 import PageTitle from "@/components/PageTitle";
-import { links } from "@/lib/data";
 import { getFolders } from "@/lib/folders";
+import { getLinks } from "@/lib/links";
 
 export async function generateMetadata({
   params,
@@ -28,6 +28,8 @@ async function FolderContent({
   if (!folder) {
     notFound();
   }
+
+  const links = await getLinks();
 
   return (
     <AppShell selectedFolderId={folderId}>
