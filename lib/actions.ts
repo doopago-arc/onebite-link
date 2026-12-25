@@ -5,7 +5,6 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { createClient } from "@/utils/supabase/server";
 import { getFolders } from "./folders";
-import { linkStore } from "./linkStore";
 import { getOpenGraph, InvalidUrlError } from "./openGraph";
 
 // 올바르지 않은 이름이면 null
@@ -58,12 +57,6 @@ export async function deleteFolder(folderId: string, redirectHome: boolean) {
 
   if (error) {
     throw new Error(`폴더를 삭제하지 못했습니다: ${error.message}`);
-  }
-
-  for (let i = linkStore.length - 1; i >= 0; i--) {
-    if (linkStore[i].folderId === folderId) {
-      linkStore.splice(i, 1);
-    }
   }
 
   refresh();
@@ -119,10 +112,11 @@ export async function createLink(_: string | null, formData: FormData) {
 }
 
 export async function deleteLink(linkId: string) {
-  const index = linkStore.findIndex((link) => link.id === linkId);
+  const supabase = createClient(await cookies());
+  const { error } = await supabase.from("links").delete().eq("id", linkId);
 
-  if (index !== -1) {
-    linkStore.splice(index, 1);
+  if (error) {
+    throw new Error(`링크를 삭제하지 못했습니다: ${error.message}`);
   }
 
   // 이미 삭제된 링크라도 화면에서 지워지도록 항상 갱신
