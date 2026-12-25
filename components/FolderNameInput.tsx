@@ -1,10 +1,15 @@
-export default function FolderNameInput() {
+export default function FolderNameInput({
+  defaultValue,
+}: {
+  defaultValue?: string;
+}) {
   return (
     <label className="flex flex-col gap-2 text-[14px] font-semibold">
       폴더 이름
       <input
         type="text"
         name="name"
+        defaultValue={defaultValue}
         required
         maxLength={20}
         // 공백만 입력하는 것은 막음

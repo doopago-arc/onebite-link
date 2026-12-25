@@ -19,7 +19,7 @@ export default function DeleteFolderButton({ folder, selected }: Props) {
         type="button"
         aria-label={`${folder.name} 폴더 삭제`}
         onClick={() => dialogRef.current?.showModal()}
-        className="delete-button absolute top-1/2 right-1 -translate-y-1/2 cursor-pointer rounded-md p-1.5 text-[var(--text-sub)]"
+        className="folder-action delete-button cursor-pointer rounded-md p-1.5 text-[var(--text-sub)]"
       >
         <TrashIcon />
       </button>

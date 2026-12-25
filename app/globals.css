@@ -37,7 +37,7 @@ body {
 .button-primary,
 .button-secondary,
 .button-danger,
-.delete-button,
+.folder-action,
 .nav-item,
 .card,
 .field {
@@ -66,22 +66,26 @@ body {
   opacity: 0.3;
 }
 
-/* 삭제 버튼이 폴더 이름을 가리지 않도록 자리를 비워둠 */
+/* 수정·삭제 버튼이 폴더 이름을 가리지 않도록 자리를 비워둠 */
 .folder-item > a {
-  padding-right: 2.25rem;
+  padding-right: 4rem;
 }
 
 .folder-item:hover > a:not([aria-current]) {
   background: var(--bg-subtle);
 }
 
-.delete-button {
+.folder-action {
   opacity: 0;
 }
 
-.folder-item:hover .delete-button,
-.delete-button:focus-visible {
+.folder-item:hover .folder-action,
+.folder-action:focus-visible {
   opacity: 1;
+}
+
+.edit-button:hover {
+  color: var(--accent);
 }
 
 .delete-button:hover {
@@ -90,7 +94,7 @@ body {
 
 /* 마우스가 없는 기기에서는 항상 보여줌 */
 @media (hover: none) {
-  .delete-button {
+  .folder-action {
     opacity: 1;
   }
 }

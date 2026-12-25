@@ -1,5 +1,6 @@
 import { getFolders } from "@/lib/folders";
 import DeleteFolderButton from "./DeleteFolderButton";
+import EditFolderButton from "./EditFolderButton";
 import SidebarLink from "./SidebarLink";
 
 type Props = {
@@ -19,10 +20,13 @@ export default async function FolderList({ selectedFolderId }: Props) {
           >
             {folder.name}
           </SidebarLink>
-          <DeleteFolderButton
-            folder={folder}
-            selected={selectedFolderId === folder.id}
-          />
+          <div className="absolute top-1/2 right-1 flex -translate-y-1/2">
+            <EditFolderButton folder={folder} />
+            <DeleteFolderButton
+              folder={folder}
+              selected={selectedFolderId === folder.id}
+            />
+          </div>
         </li>
       ))}
     </ul>
