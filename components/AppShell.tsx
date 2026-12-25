@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+import CurrentAccount from "./CurrentAccount";
 import Header from "./Header";
 import Sidebar from "./Sidebar";
 
@@ -10,6 +12,9 @@ type Props = {
 export default function AppShell({ selectedFolderId, children }: Props) {
   return (
     <>
+      <Suspense fallback={null}>
+        <CurrentAccount />
+      </Suspense>
       <Header />
       <div className="flex flex-1 flex-col md:flex-row">
         <Sidebar selectedFolderId={selectedFolderId} />

@@ -10,9 +10,19 @@ export async function getLinks(): Promise<Link[]> {
   // 그 전에 미리 렌더링에서 제외해야 함
   await io();
   const supabase = createClient(cookieStore);
+  const { data: auth } = await supabase.auth.getClaims();
+  const userId = auth?.claims.sub;
+
+  // 로그인하지 않았으면 보여줄 데이터가 없음
+  if (!userId) {
+    return [];
+  }
+
   const { data, error } = await supabase
     .from("links")
     .select("id, folder_id, url, title, description, thumbnail_url")
+    // 현재 로그인한 사용자의 데이터만 조회
+    .eq("user_id", userId)
     // 추가한 순서대로 나열
     .order("created_at")
     .order("id");
