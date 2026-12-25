@@ -182,3 +182,31 @@ export async function signUp(formData: FormData) {
 
   redirect("/", "replace");
 }
+
+const signInErrorMessages: Record<string, string> = {
+  invalid_credentials: "이메일 또는 비밀번호가 올바르지 않습니다.",
+  email_not_confirmed: "이메일 인증을 먼저 완료해 주세요.",
+  validation_failed: "이메일 형식을 확인해 주세요.",
+  user_banned: "이용이 제한된 계정입니다.",
+  email_provider_disabled: "지금은 로그인할 수 없습니다.",
+  over_request_rate_limit: "요청이 너무 많습니다. 잠시 후 다시 시도해 주세요.",
+};
+
+// 로그인에 실패하면 오류 알림을 반환하고, 성공하면 인덱스 페이지로 이동
+export async function signIn(formData: FormData) {
+  const email = String(formData.get("email") ?? "").trim();
+  const password = String(formData.get("password") ?? "");
+
+  const supabase = createClient(await cookies());
+  const { error } = await supabase.auth.signInWithPassword({ email, password });
+
+  if (error) {
+    return {
+      message:
+        signInErrorMessages[error.code ?? ""] ??
+        "로그인에 실패했습니다. 잠시 후 다시 시도해 주세요.",
+    };
+  }
+
+  redirect("/", "replace");
+}

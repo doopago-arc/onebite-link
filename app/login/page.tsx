@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import AuthButton from "@/components/AuthButton";
 import AuthForm from "@/components/AuthForm";
 import AuthInput from "@/components/AuthInput";
 import AuthLayout from "@/components/AuthLayout";
 import AuthSwitchLink from "@/components/AuthSwitchLink";
+import { signIn } from "@/lib/actions";
 
 export const metadata: Metadata = {
   title: "로그인 | 한입 링크",
@@ -13,7 +13,7 @@ export default function LoginPage() {
   return (
     <AuthLayout>
       <div className="flex flex-col gap-5">
-        <AuthForm>
+        <AuthForm action={signIn} submitLabel="로그인" pendingLabel="로그인 중…">
           <AuthInput
             label="이메일"
             type="email"
@@ -28,7 +28,6 @@ export default function LoginPage() {
             autoComplete="current-password"
             placeholder="비밀번호"
           />
-          <AuthButton>로그인</AuthButton>
         </AuthForm>
         <AuthSwitchLink message="계정이 없으신가요?" href="/signup">
           회원가입
