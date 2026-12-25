@@ -133,13 +133,20 @@ export async function updateLink(linkId: string, formData: FormData) {
   const folderId = String(formData.get("folderId") ?? "");
   const title = String(formData.get("title") ?? "").trim();
   const description = String(formData.get("description") ?? "").trim();
-  const index = linkStore.findIndex((link) => link.id === linkId);
   const folders = await getFolders();
   const hasFolder = folders.some((folder) => folder.id === folderId);
 
-  if (index !== -1 && hasFolder && title) {
+  if (hasFolder && title) {
+    const supabase = createClient(await cookies());
     // 주소와 썸네일은 수정하지 않음
-    linkStore[index] = { ...linkStore[index], folderId, title, description };
+    const { error } = await supabase
+      .from("links")
+      .update({ folder_id: folderId, title, description })
+      .eq("id", linkId);
+
+    if (error) {
+      throw new Error(`링크를 수정하지 못했습니다: ${error.message}`);
+    }
   }
 
   refresh();
