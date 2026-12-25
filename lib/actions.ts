@@ -101,7 +101,19 @@ export async function createLink(_: string | null, formData: FormData) {
     return "삭제된 폴더입니다. 다른 폴더를 선택해 주세요.";
   }
 
-  linkStore.push({ id: crypto.randomUUID(), folderId, ...openGraph });
+  const supabase = createClient(await cookies());
+  const { error } = await supabase.from("links").insert({
+    folder_id: folderId,
+    url: openGraph.url,
+    title: openGraph.title,
+    description: openGraph.description,
+    thumbnail_url: openGraph.thumbnail || null,
+  });
+
+  if (error) {
+    throw new Error(`링크를 저장하지 못했습니다: ${error.message}`);
+  }
+
   refresh();
   redirect(`/folder/${folderId}`);
 }
