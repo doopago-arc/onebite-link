@@ -5,7 +5,6 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { createClient } from "@/utils/supabase/server";
 import { getFolders } from "./folders";
-import { folderStore } from "./folderStore";
 import { linkStore } from "./linkStore";
 import { getOpenGraph, InvalidUrlError } from "./openGraph";
 
@@ -54,13 +53,12 @@ export async function renameFolder(folderId: string, formData: FormData) {
 }
 
 export async function deleteFolder(folderId: string, redirectHome: boolean) {
-  const index = folderStore.findIndex((folder) => folder.id === folderId);
+  const supabase = createClient(await cookies());
+  const { error } = await supabase.from("folders").delete().eq("id", folderId);
 
-  if (index === -1) {
-    return;
+  if (error) {
+    throw new Error(`폴더를 삭제하지 못했습니다: ${error.message}`);
   }
-
-  folderStore.splice(index, 1);
 
   for (let i = linkStore.length - 1; i >= 0; i--) {
     if (linkStore[i].folderId === folderId) {

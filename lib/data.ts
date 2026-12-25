@@ -13,12 +13,6 @@ export type Link = {
 };
 
 // UI 확인용 임시 데이터
-export const folders: Folder[] = [
-  { id: "frontend", name: "프론트엔드" },
-  { id: "design", name: "디자인" },
-  { id: "reading", name: "읽을거리" },
-];
-
 export const links: Link[] = [
   {
     id: "1",
