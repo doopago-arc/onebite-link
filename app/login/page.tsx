@@ -8,7 +8,8 @@ import KakaoLoginButton from "@/components/KakaoLoginButton";
 import { signIn } from "@/lib/actions";
 
 export const metadata: Metadata = {
-  title: "로그인 | 한입 링크",
+  title: "로그인",
+  description: "로그인하고 저장해 둔 링크를 확인하세요.",
 };
 
 async function KakaoError({

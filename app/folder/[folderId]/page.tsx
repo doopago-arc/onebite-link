@@ -14,7 +14,15 @@ export async function generateMetadata({
   const folders = await getFolders();
   const folder = folders.find((folder) => folder.id === folderId);
 
-  return { title: folder ? `${folder.name} | 한입 링크` : "한입 링크" };
+  // 폴더가 없으면 루트 레이아웃의 기본값을 사용
+  if (!folder) {
+    return {};
+  }
+
+  return {
+    title: folder.name,
+    description: `${folder.name} 폴더에 저장한 링크 모음입니다.`,
+  };
 }
 
 async function FolderContent({

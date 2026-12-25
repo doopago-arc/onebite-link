@@ -7,7 +7,8 @@ import AuthSwitchLink from "@/components/AuthSwitchLink";
 import { requestPasswordReset } from "@/lib/actions";
 
 export const metadata: Metadata = {
-  title: "비밀번호 찾기 | 한입 링크",
+  title: "비밀번호 찾기",
+  description: "가입한 이메일로 비밀번호 재설정 링크를 받으세요.",
 };
 
 async function LinkError({

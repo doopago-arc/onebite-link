@@ -4,7 +4,8 @@ import AuthSwitchLink from "@/components/AuthSwitchLink";
 import SignupForm from "@/components/SignupForm";
 
 export const metadata: Metadata = {
-  title: "회원가입 | 한입 링크",
+  title: "회원가입",
+  description: "가입하고 자주 보는 링크를 폴더로 정리해 보세요.",
 };
 
 export default function SignupPage() {

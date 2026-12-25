@@ -6,7 +6,8 @@ import PageTitle from "@/components/PageTitle";
 import { getFolders } from "@/lib/folders";
 
 export const metadata: Metadata = {
-  title: "새 링크 | 한입 링크",
+  title: "새 링크",
+  description: "저장할 링크의 주소와 폴더를 골라 추가하세요.",
 };
 
 async function FolderForm() {

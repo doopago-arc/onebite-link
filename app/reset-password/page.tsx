@@ -9,7 +9,8 @@ import { RECOVERY_COOKIE } from "@/lib/recovery";
 import { createClient } from "@/utils/supabase/server";
 
 export const metadata: Metadata = {
-  title: "비밀번호 재설정 | 한입 링크",
+  title: "비밀번호 재설정",
+  description: "새 비밀번호를 설정하세요.",
 };
 
 // 재설정 링크를 거쳐 온 사용자에게만 폼을 보여줌
