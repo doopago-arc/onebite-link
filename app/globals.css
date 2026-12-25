@@ -19,6 +19,8 @@
   --on-accent: #ffffff;
   --error: #ff3b30;
   --error-hover: #e0352b;
+  /* 가이드의 #34C759는 흰 글자와의 명암비가 3:1에 못 미쳐 어둡게 조정 */
+  --success: #248a3d;
 }
 
 @theme inline {

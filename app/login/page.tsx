@@ -29,9 +29,17 @@ export default function LoginPage() {
             placeholder="비밀번호"
           />
         </AuthForm>
-        <AuthSwitchLink message="계정이 없으신가요?" href="/signup">
-          회원가입
-        </AuthSwitchLink>
+        <div className="flex flex-col gap-2">
+          <AuthSwitchLink
+            message="비밀번호를 잊으셨나요?"
+            href="/forgot-password"
+          >
+            비밀번호 찾기
+          </AuthSwitchLink>
+          <AuthSwitchLink message="계정이 없으신가요?" href="/signup">
+            회원가입
+          </AuthSwitchLink>
+        </div>
       </div>
     </AuthLayout>
   );

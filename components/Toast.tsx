@@ -2,7 +2,7 @@
 
 import { useEffect, useLayoutEffect, useState } from "react";
 
-export type Notice = { message: string };
+export type Notice = { message: string; success?: boolean };
 
 // 새 알림 객체가 전달될 때마다 화면 상단에 잠시 보여줌
 export default function Toast({ notice }: { notice: Notice | null }) {
@@ -28,7 +28,11 @@ export default function Toast({ notice }: { notice: Notice | null }) {
       className="pointer-events-none fixed inset-x-0 top-4 z-20 flex justify-center px-6"
     >
       {visible && (
-        <p className="rounded-xl bg-[var(--error)] px-5 py-3 text-[14px] font-semibold text-[var(--on-accent)] shadow-lg">
+        <p
+          className={`rounded-xl px-5 py-3 text-[14px] font-semibold text-[var(--on-accent)] shadow-lg ${
+            notice.success ? "bg-[var(--success)]" : "bg-[var(--error)]"
+          }`}
+        >
           {notice.message}
         </p>
       )}

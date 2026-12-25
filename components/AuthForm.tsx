@@ -11,7 +11,7 @@ import AuthButton from "./AuthButton";
 import Toast, { type Notice } from "./Toast";
 
 type Props = {
-  // 실패하면 오류 알림을 반환하고, 성공하면 다른 페이지로 이동
+  // 화면에 남는 경우에는 알림을 반환하고, 그 외에는 다른 페이지로 이동
   action: (formData: FormData) => Promise<Notice>;
   submitLabel: string;
   pendingLabel: string;

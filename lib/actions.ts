@@ -1,11 +1,12 @@
 "use server";
 
 import { refresh } from "next/cache";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { createClient } from "@/utils/supabase/server";
 import { getFolders } from "./folders";
 import { getOpenGraph, InvalidUrlError } from "./openGraph";
+import { RECOVERY_COOKIE } from "./recovery";
 
 // 올바르지 않은 이름이면 null
 function parseName(formData: FormData) {
@@ -221,4 +222,78 @@ export async function signOut() {
   }
 
   redirect("/login", "replace");
+}
+
+const resetRequestErrorMessages: Record<string, string> = {
+  email_address_invalid: "사용할 수 없는 이메일 주소입니다.",
+  email_address_not_authorized: "이 주소로는 메일을 보낼 수 없습니다.",
+  validation_failed: "이메일 형식을 확인해 주세요.",
+  over_request_rate_limit: "요청이 너무 많습니다. 잠시 후 다시 시도해 주세요.",
+  over_email_send_rate_limit:
+    "요청이 너무 많습니다. 잠시 후 다시 시도해 주세요.",
+};
+
+export async function requestPasswordReset(formData: FormData) {
+  const email = String(formData.get("email") ?? "").trim();
+  // 지금 접속한 주소로 돌아오도록 함. Supabase의 Redirect URLs에 등록되어 있어야 함
+  const origin = (await headers()).get("origin");
+
+  const supabase = createClient(await cookies());
+  const { error } = await supabase.auth.resetPasswordForEmail(email, {
+    redirectTo: `${origin}/auth/confirm`,
+  });
+
+  if (error) {
+    return {
+      message:
+        resetRequestErrorMessages[error.code ?? ""] ??
+        "메일을 보내지 못했습니다. 잠시 후 다시 시도해 주세요.",
+    };
+  }
+
+  // 가입 여부가 드러나지 않도록, 가입되지 않은 주소에도 같은 안내를 보여줌
+  return {
+    success: true,
+    message: "가입된 주소라면 재설정 링크가 발송됩니다. 메일함을 확인해 주세요.",
+  };
+}
+
+const updatePasswordErrorMessages: Record<string, string> = {
+  same_password: "기존과 다른 비밀번호를 입력해 주세요.",
+  weak_password:
+    "비밀번호가 너무 짧거나 단순합니다. 6자 이상으로 입력해 주세요.",
+  over_request_rate_limit: "요청이 너무 많습니다. 잠시 후 다시 시도해 주세요.",
+};
+
+// 변경에 실패하면 오류 알림을 반환하고, 성공하면 인덱스 페이지로 이동
+export async function updatePassword(formData: FormData) {
+  const password = String(formData.get("password") ?? "");
+
+  if (password !== String(formData.get("passwordConfirm") ?? "")) {
+    return { message: "비밀번호가 일치하지 않습니다." };
+  }
+
+  const cookieStore = await cookies();
+  const supabase = createClient(cookieStore);
+  const { data } = await supabase.auth.getClaims();
+  const userId = data?.claims.sub;
+
+  if (!userId || cookieStore.get(RECOVERY_COOKIE)?.value !== userId) {
+    return { message: "시간이 지났습니다. 재설정 링크를 다시 발송해 주세요." };
+  }
+
+  const { error } = await supabase.auth.updateUser({ password });
+
+  if (error) {
+    return {
+      message:
+        updatePasswordErrorMessages[error.code ?? ""] ??
+        "비밀번호를 변경하지 못했습니다. 잠시 후 다시 시도해 주세요.",
+    };
+  }
+
+  cookieStore.delete(RECOVERY_COOKIE);
+  // 예전 비밀번호로 로그인한 다른 기기는 로그아웃
+  await supabase.auth.signOut({ scope: "others" });
+  redirect("/", "replace");
 }
