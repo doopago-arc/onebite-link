@@ -4,6 +4,7 @@ import { refresh } from "next/cache";
 import { redirect } from "next/navigation";
 import { folderStore } from "./folderStore";
 import { linkStore } from "./linkStore";
+import { getOpenGraph, InvalidUrlError } from "./openGraph";
 
 // 올바르지 않은 이름이면 null
 function parseName(formData: FormData) {
@@ -55,4 +56,36 @@ export async function deleteFolder(folderId: string, redirectHome: boolean) {
   if (redirectHome) {
     redirect("/", "replace");
   }
+}
+
+// 저장에 실패하면 오류 메시지를 반환하고, 성공하면 폴더 페이지로 이동
+export async function createLink(_: string | null, formData: FormData) {
+  const url = String(formData.get("url") ?? "");
+  const folderId = String(formData.get("folderId") ?? "");
+  const hasFolder = () => folderStore.some((folder) => folder.id === folderId);
+
+  if (!hasFolder()) {
+    return "폴더를 선택해 주세요.";
+  }
+
+  let openGraph;
+
+  try {
+    openGraph = await getOpenGraph(url);
+  } catch (error) {
+    if (error instanceof InvalidUrlError) {
+      return error.message;
+    }
+
+    throw error;
+  }
+
+  // 정보를 가져오는 동안 폴더가 삭제되었을 수 있음
+  if (!hasFolder()) {
+    return "삭제된 폴더입니다. 다른 폴더를 선택해 주세요.";
+  }
+
+  linkStore.push({ id: crypto.randomUUID(), folderId, ...openGraph });
+  refresh();
+  redirect(`/folder/${folderId}`);
 }

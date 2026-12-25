@@ -9,6 +9,7 @@ export type Link = {
   title: string;
   description: string;
   url: string;
+  thumbnail?: string;
 };
 
 // UI 확인용 임시 데이터
