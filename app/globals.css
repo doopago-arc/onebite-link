@@ -54,7 +54,8 @@ body {
   background: var(--accent-hover);
 }
 
-.button-secondary:hover {
+.button-secondary:hover,
+.text-link:hover {
   text-decoration: underline;
 }
 
