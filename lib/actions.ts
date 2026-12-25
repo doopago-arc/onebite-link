@@ -212,6 +212,26 @@ export async function signIn(formData: FormData) {
   redirect("/", "replace");
 }
 
+// 시작에 실패하면 오류 알림을 반환하고, 성공하면 카카오 로그인 화면으로 이동
+export async function signInWithKakao() {
+  // 지금 접속한 주소로 돌아오도록 함. Supabase의 Redirect URLs에 등록되어 있어야 함
+  const origin = (await headers()).get("origin");
+
+  const supabase = createClient(await cookies());
+  const { data, error } = await supabase.auth.signInWithOAuth({
+    provider: "kakao",
+    options: { redirectTo: `${origin}/auth/callback` },
+  });
+
+  if (error) {
+    return {
+      message: "카카오 로그인에 실패했습니다. 잠시 후 다시 시도해 주세요.",
+    };
+  }
+
+  redirect(data.url);
+}
+
 export async function signOut() {
   const supabase = createClient(await cookies());
   // 다른 기기의 로그인은 유지하고 현재 세션만 종료
