@@ -1,6 +1,11 @@
 import type { Folder } from "@/lib/data";
 
-export default function FolderSelect({ folders }: { folders: Folder[] }) {
+type Props = {
+  folders: Folder[];
+  defaultValue?: string;
+};
+
+export default function FolderSelect({ folders, defaultValue = "" }: Props) {
   return (
     <label className="flex flex-col gap-2 text-[14px] font-semibold">
       폴더
@@ -8,7 +13,7 @@ export default function FolderSelect({ folders }: { folders: Folder[] }) {
         <select
           name="folderId"
           required
-          defaultValue=""
+          defaultValue={defaultValue}
           className="field cursor-pointer appearance-none rounded-[10px] border border-[var(--border)] bg-[var(--bg)] py-3 pr-11 pl-4 text-[17px] font-normal"
         >
           <option value="" disabled>

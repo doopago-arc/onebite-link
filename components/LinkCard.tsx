@@ -13,7 +13,7 @@ export default function LinkCard({ link }: { link: Link }) {
     >
       {link.thumbnail && <LinkThumbnail src={link.thumbnail} />}
       <h2
-        className={`${link.thumbnail ? "" : "pr-6"} max-w-full line-clamp-2 wrap-anywhere text-[24px] leading-[1.2] font-semibold tracking-[-0.3px]`}
+        className={`${link.thumbnail ? "" : "pr-14"} max-w-full line-clamp-2 wrap-anywhere text-[24px] leading-[1.2] font-semibold tracking-[-0.3px]`}
       >
         {link.title}
       </h2>

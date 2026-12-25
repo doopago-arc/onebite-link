@@ -100,3 +100,18 @@ export async function deleteLink(linkId: string) {
   // 이미 삭제된 링크라도 화면에서 지워지도록 항상 갱신
   refresh();
 }
+
+export async function updateLink(linkId: string, formData: FormData) {
+  const folderId = String(formData.get("folderId") ?? "");
+  const title = String(formData.get("title") ?? "").trim();
+  const description = String(formData.get("description") ?? "").trim();
+  const index = linkStore.findIndex((link) => link.id === linkId);
+  const hasFolder = folderStore.some((folder) => folder.id === folderId);
+
+  if (index !== -1 && hasFolder && title) {
+    // 주소와 썸네일은 수정하지 않음
+    linkStore[index] = { ...linkStore[index], folderId, title, description };
+  }
+
+  refresh();
+}
