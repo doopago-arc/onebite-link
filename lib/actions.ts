@@ -35,13 +35,21 @@ export async function createFolder(formData: FormData) {
 
 export async function renameFolder(folderId: string, formData: FormData) {
   const name = parseName(formData);
-  const index = folderStore.findIndex((folder) => folder.id === folderId);
 
-  if (!name || index === -1) {
+  if (!name) {
     return;
   }
 
-  folderStore[index] = { ...folderStore[index], name };
+  const supabase = createClient(await cookies());
+  const { error } = await supabase
+    .from("folders")
+    .update({ name })
+    .eq("id", folderId);
+
+  if (error) {
+    throw new Error(`폴더 이름을 수정하지 못했습니다: ${error.message}`);
+  }
+
   refresh();
 }
 
