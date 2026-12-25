@@ -145,3 +145,40 @@ export async function updateLink(linkId: string, formData: FormData) {
 
   refresh();
 }
+
+const signUpErrorMessages: Record<string, string> = {
+  user_already_exists: "이미 가입된 이메일입니다.",
+  email_exists: "이미 가입된 이메일입니다.",
+  email_address_invalid: "사용할 수 없는 이메일 주소입니다.",
+  validation_failed: "이메일 형식을 확인해 주세요.",
+  weak_password:
+    "비밀번호가 너무 짧거나 단순합니다. 6자 이상으로 입력해 주세요.",
+  signup_disabled: "지금은 회원가입을 할 수 없습니다.",
+  email_provider_disabled: "지금은 회원가입을 할 수 없습니다.",
+  over_request_rate_limit: "요청이 너무 많습니다. 잠시 후 다시 시도해 주세요.",
+  over_email_send_rate_limit:
+    "요청이 너무 많습니다. 잠시 후 다시 시도해 주세요.",
+};
+
+// 가입에 실패하면 오류 알림을 반환하고, 성공하면 인덱스 페이지로 이동
+export async function signUp(formData: FormData) {
+  const email = String(formData.get("email") ?? "").trim();
+  const password = String(formData.get("password") ?? "");
+
+  if (password !== String(formData.get("passwordConfirm") ?? "")) {
+    return { message: "비밀번호가 일치하지 않습니다." };
+  }
+
+  const supabase = createClient(await cookies());
+  const { error } = await supabase.auth.signUp({ email, password });
+
+  if (error) {
+    return {
+      message:
+        signUpErrorMessages[error.code ?? ""] ??
+        "회원가입에 실패했습니다. 잠시 후 다시 시도해 주세요.",
+    };
+  }
+
+  redirect("/", "replace");
+}
