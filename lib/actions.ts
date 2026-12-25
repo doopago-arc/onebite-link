@@ -1,7 +1,10 @@
 "use server";
 
 import { refresh } from "next/cache";
+import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
+import { createClient } from "@/utils/supabase/server";
+import { getFolders } from "./folders";
 import { folderStore } from "./folderStore";
 import { linkStore } from "./linkStore";
 import { getOpenGraph, InvalidUrlError } from "./openGraph";
@@ -20,7 +23,13 @@ export async function createFolder(formData: FormData) {
     return;
   }
 
-  folderStore.push({ id: crypto.randomUUID(), name });
+  const supabase = createClient(await cookies());
+  const { error } = await supabase.from("folders").insert({ name });
+
+  if (error) {
+    throw new Error(`폴더를 추가하지 못했습니다: ${error.message}`);
+  }
+
   refresh();
 }
 
@@ -62,9 +71,10 @@ export async function deleteFolder(folderId: string, redirectHome: boolean) {
 export async function createLink(_: string | null, formData: FormData) {
   const url = String(formData.get("url") ?? "");
   const folderId = String(formData.get("folderId") ?? "");
-  const hasFolder = () => folderStore.some((folder) => folder.id === folderId);
+  const hasFolder = async () =>
+    (await getFolders()).some((folder) => folder.id === folderId);
 
-  if (!hasFolder()) {
+  if (!(await hasFolder())) {
     return "폴더를 선택해 주세요.";
   }
 
@@ -81,7 +91,7 @@ export async function createLink(_: string | null, formData: FormData) {
   }
 
   // 정보를 가져오는 동안 폴더가 삭제되었을 수 있음
-  if (!hasFolder()) {
+  if (!(await hasFolder())) {
     return "삭제된 폴더입니다. 다른 폴더를 선택해 주세요.";
   }
 
@@ -106,7 +116,8 @@ export async function updateLink(linkId: string, formData: FormData) {
   const title = String(formData.get("title") ?? "").trim();
   const description = String(formData.get("description") ?? "").trim();
   const index = linkStore.findIndex((link) => link.id === linkId);
-  const hasFolder = folderStore.some((folder) => folder.id === folderId);
+  const folders = await getFolders();
+  const hasFolder = folders.some((folder) => folder.id === folderId);
 
   if (index !== -1 && hasFolder && title) {
     // 주소와 썸네일은 수정하지 않음
